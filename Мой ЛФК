@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="МОЙ ЛФК">
+    <meta name="description" content="Персональный центр реабилитации - управление пациентами, расписание сеансов и финансы">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect fill='%236366f1' width='192' height='192'/%3E%3Ctext x='96' y='130' font-size='120' font-weight='bold' fill='white' text-anchor='middle'%3E💪%3C/text%3E%3C/svg%3E">
+    <title>МОЙ ЛФК - Центр Реабилитации</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --accent: #ec4899;
+            --background: #f8fafc;
+            --surface: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #06b6d4;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --shadow-hover: rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--background);
+            color: var(--text-primary);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 50%, var(--accent) 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: headerPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes headerPulse {
+            0%, 100% { box-shadow: 0 10px 40px rgba(99, 102, 241, 0.3); }
+            50% { box-shadow: 0 15px 60px rgba(99, 102, 241, 0.5); }
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: headerRotate 10s linear infinite;
+        }
+
+        @keyframes headerRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        header > div {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 36px;
+            margin-bottom: 8px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 15px;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+
+        header > div > div:last-child {
+            font-size: 48px;
+            animation: iconBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .metric-card {
+            background: var(--surface);
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px var(--shadow);
+            border: 2px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary), var(--accent));
+            transition: width 0.4s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px var(--shadow-hover);
+            border-color: var(--primary-light);
+        }
+
+        .metric-card:hover::before {
+            width: 100%;
+            opacity: 0.1;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .metric-value {
+            font-size: 36px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            animation: valueGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes valueGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        .metric-subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 25px;
+            background: var(--surface);
+            padding: 8px;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px var(--shadow);
+            overflow-x: auto;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            padding: 14px 24px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            white-space: nowrap;
+        }
+
+        .tab-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .tab-button:hover::before {
+            left: 100%;
+        }
+
+        .tab-button.active {
+            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+            transform: scale(1.05);
+        }
+
+        .tab-button:hover:not(.active) {
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--surface);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            animation: cardFadeIn 0.5s ease-out;
+        }
+
+        @keyframes cardFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card:hover {
+            box-shadow: 0 12px 24px var(--shadow);
+            transform: translateY(-4px);
+        }
+
+        .card h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        table th {
+            background-color: var(--background);
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 2px solid var(--border);
+        }
+
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        table tbody tr:hover {
+            background-color: #f8fbfd;
+        }
+
+        .patient-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-active {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-completed {
+            background-color: #cfe2ff;
+            color: #084298;
+        }
+
+        .schedule-item {
+            background-color: var(--background);
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--info);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .schedule-time {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 16px;
+        }
+
+        .schedule-patient {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .schedule-type {
+            background-color: var(--info);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .income-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .income-item:last-child {
+            border-bottom: none;
+        }
+
+        .income-label {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .income-value {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--success);
+        }
+
+        .add-button {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .add-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .add-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .add-button:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.5);
+        }
+
+        .add-button:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background-color: var(--background);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--border);
+        }
+
+        .delete-btn {
+            background-color: var(--danger);
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background-color 0.2s;
+        }
+
+        .delete-btn:hover {
+            background-color: #c82333;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            background-color: var(--background);
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            border-radius: 8px;
+            background: var(--background);
+            border: 2px solid var(--border);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .calendar-day:hover {
+            background: var(--primary-light);
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .calendar-day.today {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            font-weight: 800;
+        }
+
+        .calendar-day.has-sessions {
+            border-color: var(--accent);
+            border-width: 3px;
+        }
+
+        .calendar-day.has-sessions::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+        }
+
+        .calendar-day.other-month {
+            color: var(--text-secondary);
+            opacity: 0.4;
+        }
+
+        .calendar-day-header {
+            padding: 10px;
+            text-align: center;
+            font-weight: 700;
+            color: var(--text-secondary);
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .session-count {
+            font-size: 10px;
+            background: var(--accent);
+            color: white;
+            border-radius: 10px;
+            padding: 2px 6px;
+            margin-top: 2px;
+        }
+
+        .month-filter {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .month-filter select {
+            padding: 10px 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .month-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .summary-card h4 {
+            color: var(--primary);
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .summary-card .amount {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+
+            .metric-value {
+                font-size: 24px;
+            }
+
+            .calendar-day {
+                font-size: 12px;
+                padding: 4px;
+            }
+
+            .schedule-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .tabs {
+                gap: 4px;
+            }
+
+            .tab-button {
+                padding: 10px 16px;
+                font-size: 13px;
+            }
+
+            .add-button {
+                padding: 10px 16px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <div>
+                    <h1>💪 МОЙ ЛФК</h1>
+                    <p>Персональный центр реабилитации</p>
+                </div>
+                <div>🏥</div>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <div class="metric-card">
+                <div class="metric-label">Активных пациентов</div>
+                <div class="metric-value" id="activePatients">0</div>
+                <div class="metric-subtitle">всего в системе</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Запланировано на сегодня</div>
+                <div class="metric-value" id="todaySchedule">0</div>
+                <div class="metric-subtitle">сеансов</div>
+            </div>
+            <div class="metric-card" style="border-left-color: var(--success);">
+                <div class="metric-label">Доход (текущий месяц)</div>
+                <div class="metric-value" style="color: var(--success);" id="monthlyIncome">0₽</div>
+                <div class="metric-subtitle">от услуг</div>
+            </div>
+            <div class="metric-card" style="border-left-color: var(--warning);">
+                <div class="metric-label">Завтра ожидается</div>
+                <div class="metric-value" style="color: var(--warning);" id="tomorrowSchedule">0</div>
+                <div class="metric-subtitle">сеансов</div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="switchTab('overview')">Обзор</button>
+            <button class="tab-button" onclick="switchTab('patients')">Пациенты</button>
+            <button class="tab-button" onclick="switchTab('schedule')">Расписание</button>
+            <button class="tab-button" onclick="switchTab('income')">Финансы</button>
+        </div>
+
+        <!-- TAB: OVERVIEW -->
+        <div id="overview" class="tab-content active">
+            <div class="card">
+                <h2>📈 Статистика на сегодня</h2>
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <div class="stat-number" id="todaySessions">0</div>
+                        <div class="stat-label">Проведено сеансов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="todayIncome">0₽</div>
+                        <div class="stat-label">Заработано</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="monthSessions">0</div>
+                        <div class="stat-label">Сеансов на месяц</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>👥 Последние действия пациентов</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Пациент</th>
+                            <th>Последний визит</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentActivity">
+                        <tr>
+                            <td colspan="3" style="text-align: center; color: var(--text-secondary);">Нет данных</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB: PATIENTS -->
+        <div id="patients" class="tab-content">
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                    <h2>👥 Список пациентов</h2>
+                    <button class="add-button" onclick="openAddPatientForm()">+ Добавить пациента</button>
+                </div>
+
+                <table id="patientsList">
+                    <thead>
+                        <tr>
+                            <th>Имя</th>
+                            <th>Диагноз</th>
+                            <th>Сеансов</th>
+                            <th>Прогресс</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patientsTableBody">
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: var(--text-secondary);">Пациентов не найдено</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card" id="addPatientForm" style="display: none;">
+                <h2>Добавить нового пациента</h2>
+                <div class="input-group">
+                    <label>ФИО</label>
+                    <input type="text" id="patientName" placeholder="Иван Иванов">
+                </div>
+                <div class="input-group">
+                    <label>Диагноз / Причина реабилитации</label>
+                    <input type="text" id="patientDiagnosis" placeholder="Постинсультная реабилитация">
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="addPatient()">Добавить</button>
+                    <button class="btn btn-secondary" onclick="closeAddPatientForm()">Отмена</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: SCHEDULE -->
+        <div id="schedule" class="tab-content">
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                    <h2>📅 Расписание сеансов</h2>
+                </div>
+
+                <!-- Calendar View -->
+                <div id="calendarView" style="margin-bottom: 30px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                        <button class="btn btn-secondary" onclick="previousMonth()" style="padding: 8px 16px;">‹ Пред.</button>
+                        <h3 id="calendarMonthYear" style="font-size: 18px; font-weight: 700;"></h3>
+                        <button class="btn btn-secondary" onclick="nextMonth()" style="padding: 8px 16px;">След. ›</button>
+                    </div>
+                    <div id="calendar" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;" onclick="handleCalendarClick(event)"></div>
+                </div>
+
+                <div>
+                    <h3 style="margin-bottom: 15px; font-size: 16px; color: var(--primary);">📅 Сегодня</h3>
+                    <div id="todayScheduleList"></div>
+
+                    <h3 style="margin-top: 25px; margin-bottom: 15px; font-size: 16px; color: var(--primary);">📅 Завтра</h3>
+                    <div id="tomorrowScheduleList"></div>
+
+                    <h3 style="margin-top: 25px; margin-bottom: 15px; font-size: 16px; color: var(--primary);">💼 На текущий месяц</h3>
+                    <div id="monthScheduleList" style="max-height: 400px; overflow-y: auto;"></div>
+                </div>
+            </div>
+
+            <div class="card" id="addScheduleForm" style="display: none;">
+                <h2>Добавить сеансы на выбранную дату</h2>
+                <div style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; padding: 15px; border-radius: 12px; margin-bottom: 20px;">
+                    <p style="margin: 0; font-weight: 700;" id="selectedDateDisplay">Выберите дату в календаре</p>
+                </div>
+                <div class="input-group">
+                    <label>Пациент</label>
+                    <input type="text" id="schedulePatient" placeholder="Введите имя пациента" list="patientsList">
+                    <datalist id="patientsList"></datalist>
+                </div>
+                <div class="input-group">
+                    <label>Время</label>
+                    <input type="time" id="scheduleTime" placeholder="09:00">
+                </div>
+                <div class="input-group">
+                    <label>Тип сеанса</label>
+                    <select id="scheduleType" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px;">
+                        <option value="">-- Выберите тип --</option>
+                        <option value="Упражнения на тренажерах">Упражнения на тренажерах</option>
+                        <option value="Массаж">Массаж</option>
+                        <option value="Консультация">Консультация</option>
+                        <option value="ЛФК">ЛФК</option>
+                        <option value="Физиотерапия">Физиотерапия</option>
+                        <option value="Растяжка">Растяжка</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Стоимость сеанса (₽)</label>
+                    <input type="number" id="schedulePrice" placeholder="500" min="0">
+                </div>
+                <div style="background: var(--background); padding: 15px; border-radius: 12px; margin-bottom: 15px;">
+                    <h4 style="margin: 0 0 10px 0; font-size: 14px; color: var(--text-secondary);">Запланированные на эту дату:</h4>
+                    <div id="daySchedulePreview" style="font-size: 13px; color: var(--text-secondary);">
+                        <p style="margin: 0;">Нет записей</p>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="addSchedule()">➕ Добавить сеанс</button>
+                    <button class="btn btn-secondary" onclick="closeAddScheduleForm()">Закрыть</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: INCOME -->
+        <div id="income" class="tab-content">
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                    <h2>💰 Финансовая информация</h2>
+                    <button class="add-button" onclick="openAddIncomeForm()">+ Записать доход</button>
+                </div>
+
+                <!-- Month Filter -->
+                <div class="month-filter">
+                    <label style="font-weight: 600;">Фильтр по месяцам:</label>
+                    <select id="monthFilter" onchange="updateIncomeTable()" style="padding: 10px 15px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-weight: 600;">
+                        <option value="current">Текущий месяц</option>
+                        <option value="all">ВСЕ МЕСЯЦЫ (сводка)</option>
+                    </select>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <div class="stat-number" style="color: var(--success);" id="totalIncomeMonth">0₽</div>
+                        <div class="stat-label">Доход за период</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" style="color: var(--primary);" id="avgSessionPrice">0₽</div>
+                        <div class="stat-label">Средняя цена сеанса</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" style="color: var(--info);" id="completedSessions">0</div>
+                        <div class="stat-label">Завершено сеансов</div>
+                    </div>
+                </div>
+
+                <!-- Summary Cards for "All Months" -->
+                <div id="monthlySummary" style="display: none;">
+                    <h3 style="margin-bottom: 15px; color: var(--primary);">📊 Доход по месяцам</h3>
+                    <div class="month-summary" id="monthlySummaryCards"></div>
+                </div>
+
+                <table id="incomeTable">
+                    <thead>
+                        <tr>
+                            <th>Дата</th>
+                            <th>Пациент</th>
+                            <th>Описание</th>
+                            <th>Сумма</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="incomeTableBody">
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: var(--text-secondary);">Записей о доходах нет</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card" id="addIncomeForm" style="display: none;">
+                <h2>Записать доход</h2>
+                <div class="input-group">
+                    <label>Дата</label>
+                    <input type="date" id="incomeDate">
+                </div>
+                <div class="input-group">
+                    <label>Пациент</label>
+                    <input type="text" id="incomePatient" placeholder="ФИО пациента">
+                </div>
+                <div class="input-group">
+                    <label>Описание (сеанс, консультация и т.д.)</label>
+                    <input type="text" id="incomeDescription" placeholder="Реабилитационный сеанс">
+                </div>
+                <div class="input-group">
+                    <label>Сумма (рубли)</label>
+                    <input type="number" id="incomeAmount" placeholder="500">
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="addIncome()">Добавить</button>
+                    <button class="btn btn-secondary" onclick="closeAddIncomeForm()">Отмена</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEYS = {
+            patients: 'lfk_patients',
+            schedule: 'lfk_schedule',
+            income: 'lfk_income'
+        };
+
+        function saveData() {
+            localStorage.setItem(STORAGE_KEYS.patients, JSON.stringify(patients));
+            localStorage.setItem(STORAGE_KEYS.schedule, JSON.stringify(schedule));
+            localStorage.setItem(STORAGE_KEYS.income, JSON.stringify(income));
+        }
+
+        function loadData() {
+            const savedPatients = localStorage.getItem(STORAGE_KEYS.patients);
+            const savedSchedule = localStorage.getItem(STORAGE_KEYS.schedule);
+            const savedIncome = localStorage.getItem(STORAGE_KEYS.income);
+
+            patients = savedPatients ? JSON.parse(savedPatients) : [];
+            schedule = savedSchedule ? JSON.parse(savedSchedule) : [];
+            income = savedIncome ? JSON.parse(savedIncome) : [];
+        }
+
+        if ('serviceWorker' in navigator) {
+            const swCode = `
+                const CACHE_NAME = 'lfk-app-v1';
+                const urlsToCache = ['/'];
+                
+                self.addEventListener('install', event => {
+                    event.waitUntil(
+                        caches.open(CACHE_NAME)
+                            .then(cache => cache.addAll(urlsToCache))
+                            .then(() => self.skipWaiting())
+                    );
+                });
+                
+                self.addEventListener('activate', event => {
+                    event.waitUntil(self.clients.claim());
+                });
+                
+                self.addEventListener('fetch', event => {
+                    if (event.request.method !== 'GET') return;
+                    event.respondWith(
+                        fetch(event.request)
+                            .then(response => {
+                                const clonedResponse = response.clone();
+                                caches.open(CACHE_NAME)
+                                    .then(cache => cache.put(event.request, clonedResponse));
+                                return response;
+                            })
+                            .catch(() => caches.match(event.request))
+                    );
+                });
+            `;
+            navigator.serviceWorker.register('data:application/javascript,' + encodeURIComponent(swCode))
+                .then(reg => console.log('✅ Service Worker зарегистрирован'))
+                .catch(e => console.log('Service Worker ошибка:', e));
+        }
+
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', event => {
+            event.preventDefault();
+            deferredPrompt = event;
+        });
+
+        let patients = [];
+        let schedule = [];
+        let income = [];
+        let currentCalendarDate = new Date();
+        let selectedScheduleDate = null;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            document.getElementById('incomeDate').valueAsDate = new Date();
+            updateDashboard();
+            renderCalendar();
+            
+            if (deferredPrompt) {
+                setTimeout(() => {
+                    if (confirm('Установить "МОЙ ЛФК" на главный экран?')) {
+                        deferredPrompt.prompt();
+                        deferredPrompt.userChoice.then(choiceResult => {
+                            if (choiceResult.outcome === 'accepted') {
+                                console.log('✅ Приложение установлено!');
+                            }
+                            deferredPrompt = null;
+                        });
+                    }
+                }, 3000);
+            }
+        });
+
+        function handleCalendarClick(event) {
+            if (event.target.classList.contains('calendar-day') && !event.target.classList.contains('other-month')) {
+                const day = parseInt(event.target.textContent);
+                const year = currentCalendarDate.getFullYear();
+                const month = currentCalendarDate.getMonth();
+                selectedScheduleDate = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                
+                document.getElementById('addScheduleForm').style.display = 'block';
+                const dateObj = new Date(selectedScheduleDate);
+                const dateStr = dateObj.toLocaleDateString('ru-RU', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+                document.getElementById('selectedDateDisplay').textContent = '📅 ' + dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+                
+                document.getElementById('schedulePatient').focus();
+                updateDaySchedulePreview();
+            }
+        }
+
+        function updateDaySchedulePreview() {
+            if (!selectedScheduleDate) {
+                document.getElementById('daySchedulePreview').innerHTML = '<p style="margin: 0;">Нет записей</p>';
+                return;
+            }
+            
+            const daySchedules = schedule.filter(s => s.date === selectedScheduleDate);
+            if (daySchedules.length === 0) {
+                document.getElementById('daySchedulePreview').innerHTML = '<p style="margin: 0;">Нет записей</p>';
+                return;
+            }
+            
+            const preview = daySchedules.map(s => `
+                <div style="padding: 8px; background: white; border-radius: 6px; margin-bottom: 6px; border-left: 3px solid var(--primary);">
+                    <div style="font-weight: 600; color: var(--text-primary);">${s.time} - ${s.patient}</div>
+                    <div style="font-size: 12px; color: var(--text-secondary);">${s.type} • ${s.price}₽</div>
+                </div>
+            `).join('');
+            
+            document.getElementById('daySchedulePreview').innerHTML = preview;
+        }
+
+        function renderCalendar() {
+            const year = currentCalendarDate.getFullYear();
+            const month = currentCalendarDate.getMonth();
+            
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const prevLastDay = new Date(year, month, 0);
+            
+            const firstDayWeek = firstDay.getDay();
+            const lastDate = lastDay.getDate();
+            const prevLastDate = prevLastDay.getDate();
+            
+            const monthNames = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 
+                              'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+            
+            document.getElementById('calendarMonthYear').textContent = `${monthNames[month]} ${year}`;
+            
+            let calendarHTML = '';
+            const dayHeaders = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+            dayHeaders.forEach(day => {
+                calendarHTML += `<div class="calendar-day-header">${day}</div>`;
+            });
+            
+            const today = new Date();
+            const todayStr = getToday();
+            
+            const startDay = firstDayWeek === 0 ? 0 : firstDayWeek;
+            for (let i = startDay - 1; i >= 0; i--) {
+                const day = prevLastDate - i;
+                calendarHTML += `<div class="calendar-day other-month">${day}</div>`;
+            }
+            
+            for (let day = 1; day <= lastDate; day++) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const daySchedules = schedule.filter(s => s.date === dateStr);
+                const sessionsCount = daySchedules.length;
+                const dayIncome = daySchedules.reduce((sum, s) => sum + s.price, 0);
+                const isToday = dateStr === todayStr;
+                const hasSessions = sessionsCount > 0;
+                
+                let classes = 'calendar-day';
+                if (isToday) classes += ' today';
+                if (hasSessions) classes += ' has-sessions';
+                
+                let content = `<div>${day}`;
+                if (hasSessions) {
+                    content += `<div class="session-count">${sessionsCount}</div>`;
+                    if (dayIncome > 0) {
+                        content += `<div style="font-size: 9px; color: var(--success); font-weight: 700;">${dayIncome}₽</div>`;
+                    }
+                }
+                content += `</div>`;
+                calendarHTML += `<div class="${classes}">${content}</div>`;
+            }
+            
+            const remainingDays = 42 - (startDay + lastDate);
+            for (let day = 1; day <= remainingDays; day++) {
+                calendarHTML += `<div class="calendar-day other-month">${day}</div>`;
+            }
+            
+            document.getElementById('calendar').innerHTML = calendarHTML;
+        }
+
+        function previousMonth() {
+            currentCalendarDate.setMonth(currentCalendarDate.getMonth() - 1);
+            renderCalendar();
+        }
+
+        function nextMonth() {
+            currentCalendarDate.setMonth(currentCalendarDate.getMonth() + 1);
+            renderCalendar();
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-button').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            updateDashboard();
+        }
+
+        function openAddPatientForm() {
+            document.getElementById('addPatientForm').style.display = 'block';
+        }
+
+        function closeAddPatientForm() {
+            document.getElementById('addPatientForm').style.display = 'none';
+            document.getElementById('patientName').value = '';
+            document.getElementById('patientDiagnosis').value = '';
+        }
+
+        function addPatient() {
+            const name = document.getElementById('patientName').value.trim();
+            const diagnosis = document.getElementById('patientDiagnosis').value.trim();
+
+            if (!name || !diagnosis) {
+                alert('Заполните все поля');
+                return;
+            }
+
+            patients.push({
+                id: Date.now(),
+                name: name,
+                diagnosis: diagnosis,
+                sessions: 0,
+                progress: 0,
+                dateAdded: new Date()
+            });
+
+            closeAddPatientForm();
+            saveData();
+            updateDashboard();
+        }
+
+        function deletePatient(id) {
+            patients = patients.filter(p => p.id !== id);
+            saveData();
+            updateDashboard();
+        }
+
+        function closeAddScheduleForm() {
+            document.getElementById('addScheduleForm').style.display = 'none';
+            document.getElementById('schedulePatient').value = '';
+            document.getElementById('scheduleType').value = '';
+            document.getElementById('scheduleTime').value = '';
+            document.getElementById('schedulePrice').value = '';
+            selectedScheduleDate = null;
+        }
+
+        function addSchedule() {
+            const patient = document.getElementById('schedulePatient').value.trim();
+            const time = document.getElementById('scheduleTime').value;
+            const type = document.getElementById('scheduleType').value.trim();
+            const price = parseFloat(document.getElementById('schedulePrice').value) || 0;
+
+            if (!patient || !time || !type) {
+                alert('Заполните все поля');
+                return;
+            }
+
+            if (!selectedScheduleDate) {
+                alert('Выберите дату в календаре');
+                return;
+            }
+
+            schedule.push({
+                id: Date.now(),
+                patient: patient,
+                date: selectedScheduleDate,
+                time: time,
+                type: type,
+                price: price,
+                completed: false
+            });
+
+            document.getElementById('schedulePatient').value = '';
+            document.getElementById('scheduleTime').value = '';
+            document.getElementById('scheduleType').value = '';
+            document.getElementById('schedulePrice').value = '';
+            
+            saveData();
+            updateDashboard();
+            renderCalendar();
+            updateDaySchedulePreview();
+        }
+
+        function deleteSchedule(id) {
+            schedule = schedule.filter(s => s.id !== id);
+            saveData();
+            updateDashboard();
+            renderCalendar();
+            updateDaySchedulePreview();
+        }
+
+        function markScheduleComplete(id) {
+            const scheduleItem = schedule.find(s => s.id === id);
+            if (scheduleItem) {
+                scheduleItem.completed = true;
+                saveData();
+                updateDashboard();
+                renderCalendar();
+                updateDaySchedulePreview();
+            }
+        }
+
+        function openAddIncomeForm() {
+            document.getElementById('addIncomeForm').style.display = 'block';
+        }
+
+        function closeAddIncomeForm() {
+            document.getElementById('addIncomeForm').style.display = 'none';
+            document.getElementById('incomePatient').value = '';
+            document.getElementById('incomeDescription').value = '';
+            document.getElementById('incomeAmount').value = '';
+        }
+
+        function addIncome() {
+            const date = document.getElementById('incomeDate').value;
+            const patient = document.getElementById('incomePatient').value.trim();
+            const description = document.getElementById('incomeDescription').value.trim();
+            const amount = parseFloat(document.getElementById('incomeAmount').value);
+
+            if (!date || !patient || !description || !amount) {
+                alert('Заполните все поля');
+                return;
+            }
+
+            income.push({
+                id: Date.now(),
+                date: date,
+                patient: patient,
+                description: description,
+                amount: amount
+            });
+
+            closeAddIncomeForm();
+            saveData();
+            updateDashboard();
+        }
+
+        function deleteIncome(id) {
+            income = income.filter(i => i.id !== id);
+            saveData();
+            updateDashboard();
+        }
+
+        function getToday() {
+            const date = new Date();
+            return date.getFullYear() + '-' + 
+                   String(date.getMonth() + 1).padStart(2, '0') + '-' + 
+                   String(date.getDate()).padStart(2, '0');
+        }
+
+        function getTomorrow() {
+            const date = new Date();
+            date.setDate(date.getDate() + 1);
+            return date.getFullYear() + '-' + 
+                   String(date.getMonth() + 1).padStart(2, '0') + '-' + 
+                   String(date.getDate()).padStart(2, '0');
+        }
+
+        function updateIncomeTable() {
+            const filterMode = document.getElementById('monthFilter').value;
+            const today = getToday();
+            const currentMonth = new Date().getMonth();
+            const currentYear = new Date().getFullYear();
+
+            let filteredIncome = [];
+            let tableTitle = '';
+
+            if (filterMode === 'current') {
+                filteredIncome = income.filter(i => {
+                    const incomeDate = new Date(i.date);
+                    return incomeDate.getMonth() === currentMonth && incomeDate.getFullYear() === currentYear;
+                });
+                tableTitle = 'Доход за текущий месяц';
+                document.getElementById('monthlySummary').style.display = 'none';
+            } else {
+                filteredIncome = income;
+                tableTitle = 'Все доходы';
+                displayMonthlySummary();
+                document.getElementById('monthlySummary').style.display = 'block';
+            }
+
+            const incomeTableHtml = filteredIncome.length > 0 ? filteredIncome
+                .sort((a, b) => new Date(b.date) - new Date(a.date))
+                .map(i => {
+                    const dateObj = new Date(i.date);
+                    const dateStr = dateObj.toLocaleDateString('ru-RU');
+                    return `
+                        <tr>
+                            <td>${dateStr}</td>
+                            <td>${i.patient}</td>
+                            <td>${i.description}</td>
+                            <td style="color: var(--success); font-weight: 700;">${i.amount.toLocaleString('ru-RU')}₽</td>
+                            <td><button class="delete-btn" onclick="deleteIncome(${i.id})">✕</button></td>
+                        </tr>
+                    `;
+                }).join('') : '<tr><td colspan="5" style="text-align: center; color: var(--text-secondary);">Записей о доходах нет</td></tr>';
+
+            document.getElementById('incomeTableBody').innerHTML = incomeTableHtml;
+
+            const totalIncome = filteredIncome.reduce((sum, i) => sum + i.amount, 0);
+            document.getElementById('totalIncomeMonth').textContent = totalIncome.toLocaleString('ru-RU') + '₽';
+            
+            const avgPrice = filteredIncome.length > 0 ? Math.round(totalIncome / filteredIncome.length) : 0;
+            document.getElementById('avgSessionPrice').textContent = avgPrice.toLocaleString('ru-RU') + '₽';
+        }
+
+        function displayMonthlySummary() {
+            const monthlyData = {};
+
+            income.forEach(i => {
+                const date = new Date(i.date);
+                const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+                if (!monthlyData[monthKey]) {
+                    monthlyData[monthKey] = 0;
+                }
+                monthlyData[monthKey] += i.amount;
+            });
+
+            const monthNames = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 
+                              'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+
+            const summaryHtml = Object.entries(monthlyData)
+                .sort((a, b) => b[0].localeCompare(a[0]))
+                .map(([monthKey, amount]) => {
+                    const [year, month] = monthKey.split('-');
+                    const monthName = monthNames[parseInt(month) - 1];
+                    return `
+                        <div class="summary-card">
+                            <h4>${monthName} ${year}</h4>
+                            <div class="amount">${amount.toLocaleString('ru-RU')}₽</div>
+                        </div>
+                    `;
+                }).join('');
+
+            document.getElementById('monthlySummaryCards').innerHTML = summaryHtml;
+        }
+
+        function updateDashboard() {
+            const today = getToday();
+            const tomorrow = getTomorrow();
+            const currentMonth = new Date().getMonth();
+            const currentYear = new Date().getFullYear();
+            
+            document.getElementById('activePatients').textContent = patients.length;
+            
+            const todaySchedules = schedule.filter(s => s.date === today);
+            document.getElementById('todaySchedule').textContent = todaySchedules.length;
+            
+            const tomorrowSchedules = schedule.filter(s => s.date === tomorrow);
+            document.getElementById('tomorrowSchedule').textContent = tomorrowSchedules.length;
+
+            const monthlyTotal = income
+                .filter(i => {
+                    const incomeDate = new Date(i.date);
+                    return incomeDate.getMonth() === currentMonth && incomeDate.getFullYear() === currentYear;
+                })
+                .reduce((sum, i) => sum + i.amount, 0);
+            document.getElementById('monthlyIncome').textContent = monthlyTotal.toLocaleString('ru-RU') + '₽';
+
+            const patientsHtml = patients.length > 0 ? patients.map(p => `
+                <tr>
+                    <td class="patient-name">${p.name}</td>
+                    <td>${p.diagnosis}</td>
+                    <td>${p.sessions}</td>
+                    <td><div style="background: linear-gradient(90deg, var(--success) 0%, var(--success) ${p.progress}%, var(--border) ${p.progress}%, var(--border) 100%); height: 6px; border-radius: 3px;"></div></td>
+                    <td><button class="delete-btn" onclick="deletePatient(${p.id})">Удалить</button></td>
+                </tr>
+            `).join('') : '<tr><td colspan="5" style="text-align: center; color: var(--text-secondary);">Пациентов не найдено</td></tr>';
+            document.getElementById('patientsTableBody').innerHTML = patientsHtml;
+
+            const todayScheduleHtml = todaySchedules.length > 0 ? todaySchedules.map(s => `
+                <div class="schedule-item" style="${s.completed ? 'opacity: 0.6; background: #e8f5e9;' : ''}">
+                    <span class="schedule-time">${s.time}</span>
+                    <span class="schedule-patient" style="flex: 1;">${s.patient}</span>
+                    <span class="schedule-type">${s.type}</span>
+                    <span style="font-weight: 700; color: var(--success); margin-left: 10px;">${s.price}₽</span>
+                    ${!s.completed ? `<button class="btn" style="padding: 4px 8px; font-size: 12px; background: var(--success); color: white; margin-left: 5px;" onclick="markScheduleComplete(${s.id})">✓</button>` : ''}
+                    <button class="delete-btn" style="margin-left: 5px;" onclick="deleteSchedule(${s.id})">✕</button>
+                </div>
+            `).join('') : '<p style="color: var(--text-secondary);">Нет запланированных сеансов</p>';
+            document.getElementById('todayScheduleList').innerHTML = todayScheduleHtml;
+
+            const tomorrowScheduleHtml = tomorrowSchedules.length > 0 ? tomorrowSchedules.map(s => `
+                <div class="schedule-item">
+                    <span class="schedule-time">${s.time}</span>
+                    <span class="schedule-patient" style="flex: 1;">${s.patient}</span>
+                    <span class="schedule-type">${s.type}</span>
+                    <span style="font-weight: 700; color: var(--success);">${s.price}₽</span>
+                    <button class="delete-btn" style="margin-left: 10px;" onclick="deleteSchedule(${s.id})">✕</button>
+                </div>
+            `).join('') : '<p style="color: var(--text-secondary);">Нет запланированных сеансов</p>';
+            document.getElementById('tomorrowScheduleList').innerHTML = tomorrowScheduleHtml;
+
+            const monthSchedules = schedule.filter(s => {
+                const scheduleDate = new Date(s.date);
+                return scheduleDate.getMonth() === currentMonth && scheduleDate.getFullYear() === currentYear;
+            }).sort((a, b) => new Date(a.date + ' ' + a.time) - new Date(b.date + ' ' + b.time));
+
+            const monthScheduleHtml = monthSchedules.length > 0 ? monthSchedules.map(s => {
+                const dateObj = new Date(s.date);
+                const dateStr = dateObj.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+                return `
+                    <div class="schedule-item" style="${s.completed ? 'opacity: 0.5; background: #e8f5e9;' : ''}">
+                        <div style="font-size: 12px; color: var(--text-secondary); font-weight: 600; min-width: 60px;">${dateStr}</div>
+                        <span class="schedule-time">${s.time}</span>
+                        <span class="schedule-patient" style="flex: 1;">${s.patient}</span>
+                        <span class="schedule-type">${s.type}</span>
+                        <span style="font-weight: 700; color: var(--success);">${s.price}₽</span>
+                        <button class="delete-btn" style="margin-left: 10px;" onclick="deleteSchedule(${s.id})">✕</button>
+                    </div>
+                `;
+            }).join('') : '<p style="color: var(--text-secondary);">Нет запланированных сеансов</p>';
+            document.getElementById('monthScheduleList').innerHTML = monthScheduleHtml;
+
+            const patientNames = [...new Set(patients.map(p => p.name))];
+            const patientListHtml = patientNames.map(name => `<option value="${name}">`).join('');
+            document.getElementById('patientsList').innerHTML = patientListHtml;
+
+            document.getElementById('todaySessions').textContent = todaySchedules.length;
+            const todayIncome = income
+                .filter(i => i.date === today)
+                .reduce((sum, i) => sum + i.amount, 0);
+            document.getElementById('todayIncome').textContent = todayIncome.toLocaleString('ru-RU') + '₽';
+            
+            const monthSessions = schedule.filter(s => {
+                const scheduleDate = new Date(s.date);
+                return scheduleDate.getMonth() === currentMonth && scheduleDate.getFullYear() === currentYear;
+            }).length;
+            document.getElementById('monthSessions').textContent = monthSessions;
+
+            document.getElementById('totalIncomeMonth').textContent = monthlyTotal.toLocaleString('ru-RU') + '₽';
+            document.getElementById('avgSessionPrice').textContent = income.length > 0 ? 
+                Math.round(income.reduce((sum, i) => sum + i.amount, 0) / income.length).toLocaleString('ru-RU') + '₽' : 
+                '0₽';
+            document.getElementById('completedSessions').textContent = schedule.filter(s => s.date < today).length;
+
+            const recentPatients = patients.slice(-3).reverse();
+            const recentHtml = recentPatients.length > 0 ? recentPatients.map(p => `
+                <tr>
+                    <td class="patient-name">${p.name}</td>
+                    <td>${new Date(p.dateAdded).toLocaleDateString('ru-RU')}</td>
+                    <td><span class="status-badge status-active">Активен</span></td>
+                </tr>
+            `).join('') : '<tr><td colspan="3" style="text-align: center; color: var(--text-secondary);">Нет данных</td></tr>';
+            document.getElementById('recentActivity').innerHTML = recentHtml;
+
+            updateIncomeTable();
+        }
+    </script>
+</body>
+</html>
